@@ -1,0 +1,101 @@
+﻿#include "User.h"
+#include<iostream>
+#include"UserEntity.h"
+using namespace std;
+void User::createTable(sqlite3* db) {
+
+    try {
+        const char* sql = "CREATE TABLE IF NOT EXISTS users ("
+            "id INTEGER PRIMARY KEY AUTOINCREMENT, "
+            "name TEXT NOT NULL, "
+            "age INTEGER NOT NULL, "
+            "subject TEXT NOT NULL);";
+        char* errMsg = nullptr;
+        int rc = sqlite3_exec(db, sql, nullptr, nullptr, &errMsg);
+        if (rc != -1) {
+            cout << "Table created"<<endl;
+        }
+
+    }
+    catch (exception e) {
+        cerr << e.what() << " Table not created"<<endl;
+    }
+
+}
+void User::insertUser(sqlite3* db,  UserEntity user) {
+    try {
+        const char* sql = "Inter into users(name,age ,subject) values (? , ? ,?)";
+        sqlite3_stmt* stmt;
+        sqlite3_prepare_v2(db, sql, -1, &stmt, nullptr);
+        sqlite3_bind_text(stmt, 1,user.getName().c_str(), -1, SQLITE_TRANSIENT);
+        sqlite3_bind_int(stmt, 2, user.getAge());
+        sqlite3_bind_text(stmt, 3, user.getSubject().c_str(), -1, SQLITE_TRANSIENT);
+
+        int result = sqlite3_step(stmt);
+        if (result != -1) {
+            cout << "Intered" << endl;
+        }
+    }
+    catch (exception e) {
+        cerr << e.what() << " Intersion failed" << endl;
+    }
+
+
+}
+void User::getAllUsers(sqlite3* db) {
+    try {
+        const char* sql = "Select id, name,age ,subject From users";
+        sqlite3_stmt* stmt;
+        sqlite3_prepare_v2(db, sql, -1, &stmt, nullptr);
+        cout << "User List:\nID\tName\tAge\n";
+        while (sqlite3_step(stmt) == SQLITE_ROW) {
+            int id = sqlite3_column_int(stmt, 0);
+            string name = (const char*)sqlite3_column_text(stmt, 1);
+            int age = sqlite3_column_int(stmt, 2);
+            string subject = (const char*)sqlite3_column_text(stmt, 3);
+            cout << id << "\t" << name << "\t" << age << "\t"<<subject<<"\t";
+            cout << "Printing....." << endl;
+        }
+    }
+    catch (exception e) {
+        cerr << e.what()<<endl;
+    }
+    
+
+
+}
+void User::updateUser(sqlite3* db, int id, int newAge, string subject) {
+    try {
+        const char* sql = "Update user Set age = ? where id =?";
+        sqlite3_stmt* stmt;
+        sqlite3_prepare16_v2(db, sql, -1, &stmt, nullptr);
+        sqlite3_bind_int(stmt, 1, newAge);
+        sqlite3_bind_int(stmt, 2, id);
+        int rc = sqlite3_step(stmt);
+        sqlite3_finalize(stmt);
+        if (rc != -1) {
+            cout << "Updated Id " << id << "\n";
+        }
+    }
+    catch (exception e) {
+        cerr << e.what() << " Update failed"<<endl;
+    }
+    
+
+
+}
+void User::deleteUser(sqlite3* db, int id) {
+    try {
+        const char* sql = "Delete From users where id = ?";
+        sqlite3_stmt* stmt;
+        sqlite3_prepare16_v2(db, sql, -1, &stmt, nullptr);
+        sqlite3_bind_int(stmt, 1, id);
+        int res = sqlite3_step(stmt);
+        if (res != -1) {
+            cout << "Deleted user with id " << id << endl;
+        }
+    }
+    catch(exception e){
+        cerr << e.what() << "Deletion failed" << endl;
+    }
+}

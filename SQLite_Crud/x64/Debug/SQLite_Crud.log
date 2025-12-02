@@ -1,0 +1,7 @@
+﻿  SQLite_Crud.cpp
+C:\Users\MSI\source\repos\SQLite_Crud\SQLite_Crud\SQLite_Crud.cpp(9,22): warning C4566: character represented by universal-character-name '\u274C' cannot be represented in the current code page (1252)
+C:\Users\MSI\source\repos\SQLite_Crud\SQLite_Crud\SQLite_Crud.cpp(14,18): warning C4566: character represented by universal-character-name '\u2705' cannot be represented in the current code page (1252)
+SQLite_Crud.obj : error LNK2019: unresolved external symbol sqlite3_close referenced in function main
+SQLite_Crud.obj : error LNK2019: unresolved external symbol sqlite3_open referenced in function main
+SQLite_Crud.obj : error LNK2019: unresolved external symbol sqlite3_errmsg referenced in function main
+C:\Users\MSI\source\repos\SQLite_Crud\x64\Debug\SQLite_Crud.exe : fatal error LNK1120: 3 unresolved externals
